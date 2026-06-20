@@ -1,0 +1,694 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>What Was Happening? — Speaking Practice</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:wght@400;500;600&family=DM+Mono&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0f1117;
+    --surface: #181c27;
+    --surface2: #1f2435;
+    --border: #2a3050;
+    --accent: #6c8eff;
+    --accent2: #ff8c69;
+    --text: #e8eaf2;
+    --muted: #8890aa;
+    --green: #4ecb8d;
+    --tag-bg: #1a2040;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 17px;
+    line-height: 1.65;
+    min-height: 100vh;
+  }
+
+  /* HEADER */
+  .header {
+    padding: 2.5rem 3rem 2rem;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+  .header-left { flex: 1; }
+  .eyebrow {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.72rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 0.5rem;
+  }
+  h1 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 2.4rem;
+    line-height: 1.15;
+    color: var(--text);
+    font-weight: 400;
+  }
+  h1 em {
+    font-style: italic;
+    color: var(--accent2);
+  }
+  .subtitle {
+    margin-top: 0.5rem;
+    color: var(--muted);
+    font-size: 0.95rem;
+  }
+  .step-tracker {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 0.3rem;
+    padding-top: 0.2rem;
+  }
+  .step-dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: var(--border);
+    transition: background 0.3s;
+  }
+  .step-dot.active { background: var(--accent); }
+  .step-dot.done { background: var(--green); }
+
+  /* MAIN */
+  main {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 2.5rem 2rem 4rem;
+  }
+
+  /* SECTIONS */
+  .section {
+    display: none;
+    animation: fadeIn 0.4s ease;
+  }
+  .section.visible { display: block; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+
+  .section-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.72rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 1.2rem;
+  }
+
+  h2 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.7rem;
+    font-weight: 400;
+    margin-bottom: 0.6rem;
+    color: var(--text);
+  }
+  h3 {
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--accent);
+    margin-bottom: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+
+  p { margin-bottom: 1rem; color: var(--text); }
+  p.muted { color: var(--muted); font-size: 0.9rem; }
+
+  /* CARDS */
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 1.6rem 1.8rem;
+    margin-bottom: 1.2rem;
+  }
+  .card.accent-left {
+    border-left: 3px solid var(--accent);
+  }
+  .card.orange-left {
+    border-left: 3px solid var(--accent2);
+  }
+  .card.green-left {
+    border-left: 3px solid var(--green);
+  }
+
+  /* SCENE CARD (warm-up) */
+  .scene-image {
+    width: 100%;
+    aspect-ratio: 16/7;
+    background: var(--surface2);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 1.4rem;
+    border: 1px solid var(--border);
+    overflow: hidden;
+    position: relative;
+  }
+  .scene-svg { width: 100%; height: 100%; }
+
+  /* GRAMMAR HIGHLIGHT */
+  .highlight-past { color: var(--accent2); font-weight: 600; }
+  .highlight-cont { color: var(--accent); font-weight: 600; }
+
+  /* STORY TEXT */
+  .story-text {
+    font-size: 1rem;
+    line-height: 1.9;
+    color: var(--text);
+  }
+  .story-text p { margin-bottom: 0.8rem; }
+
+  /* GRAMMAR NOTE */
+  .grammar-note {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    margin-top: 1.2rem;
+  }
+  .grammar-note .note-box {
+    background: var(--tag-bg);
+    border-radius: 8px;
+    padding: 1rem 1.2rem;
+  }
+  .note-box .label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 0.5rem;
+  }
+  .note-box.past .label { color: var(--accent2); }
+  .note-box.cont .label { color: var(--accent); }
+  .note-box p { font-size: 0.9rem; margin-bottom: 0; color: var(--muted); }
+  .note-box strong { color: var(--text); }
+
+  /* SENTENCE STARTERS */
+  .starter-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+  }
+  .starter-list li {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 1rem 1.3rem;
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    cursor: pointer;
+    transition: border-color 0.2s, background 0.2s;
+  }
+  .starter-list li:hover { border-color: var(--accent); background: var(--surface); }
+  .starter-list li.revealed { border-color: var(--green); }
+  .starter-prompt {
+    flex: 1;
+    font-weight: 500;
+    color: var(--text);
+  }
+  .starter-prompt .gap {
+    display: inline-block;
+    background: var(--border);
+    border-radius: 4px;
+    min-width: 120px;
+    height: 1.2em;
+    vertical-align: middle;
+    transition: all 0.3s;
+  }
+  .starter-list li.revealed .gap {
+    background: transparent;
+    color: var(--green);
+    font-style: italic;
+    font-weight: 400;
+  }
+  .starter-hint {
+    font-size: 0.8rem;
+    color: var(--muted);
+    font-family: 'DM Mono', monospace;
+    padding-top: 2px;
+    min-width: 60px;
+    text-align: right;
+  }
+
+  /* CONNECTOR TAGS */
+  .connector-strip {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin: 1rem 0;
+  }
+  .connector-tag {
+    background: var(--tag-bg);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 0.3rem 0.9rem;
+    font-size: 0.85rem;
+    font-family: 'DM Mono', monospace;
+    color: var(--accent);
+    cursor: pointer;
+    transition: background 0.2s, border-color 0.2s;
+    user-select: none;
+  }
+  .connector-tag:hover { background: var(--surface2); border-color: var(--accent); }
+  .connector-tag.used { background: var(--accent); color: var(--bg); border-color: var(--accent); }
+
+  /* SPEAKING PROMPTS */
+  .prompt-card {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 1.4rem 1.6rem;
+    margin-bottom: 1rem;
+    transition: border-color 0.2s;
+  }
+  .prompt-card.active { border-color: var(--accent2); }
+  .prompt-number {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--muted);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: 0.5rem;
+  }
+  .prompt-text {
+    font-size: 1.05rem;
+    color: var(--text);
+    line-height: 1.5;
+  }
+  .prompt-cue {
+    margin-top: 0.7rem;
+    font-size: 0.85rem;
+    color: var(--muted);
+    font-style: italic;
+  }
+
+  /* CHECKLIST */
+  .checklist {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+  }
+  .checklist li {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    font-size: 0.95rem;
+    color: var(--muted);
+    cursor: pointer;
+    transition: color 0.2s;
+    padding: 0.4rem 0;
+  }
+  .checklist li:hover { color: var(--text); }
+  .check-box {
+    width: 18px; height: 18px;
+    border: 1.5px solid var(--border);
+    border-radius: 4px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.7rem;
+    transition: all 0.2s;
+    color: var(--bg);
+  }
+  .checklist li.checked { color: var(--green); }
+  .checklist li.checked .check-box { background: var(--green); border-color: var(--green); }
+
+  /* NAV BUTTONS */
+  .nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 2.5rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--border);
+  }
+  .btn {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 500;
+    padding: 0.65rem 1.4rem;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .btn:hover { border-color: var(--accent); color: var(--accent); }
+  .btn.primary {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--bg);
+  }
+  .btn.primary:hover { background: #8aa8ff; border-color: #8aa8ff; color: var(--bg); }
+  .btn:disabled { opacity: 0.3; cursor: default; }
+  .step-info {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.75rem;
+    color: var(--muted);
+    letter-spacing: 0.05em;
+  }
+
+  /* DIVIDER */
+  .divider {
+    border: none;
+    border-top: 1px solid var(--border);
+    margin: 1.4rem 0;
+  }
+
+  /* REVEAL button */
+  .reveal-btn {
+    background: transparent;
+    border: 1px dashed var(--border);
+    color: var(--muted);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.82rem;
+    padding: 0.4rem 0.9rem;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.2s;
+    margin-top: 0.5rem;
+  }
+  .reveal-btn:hover { border-color: var(--accent); color: var(--accent); }
+
+  @media (max-width: 600px) {
+    .header { padding: 1.5rem 1.2rem; flex-direction: column; }
+    h1 { font-size: 1.7rem; }
+    main { padding: 1.5rem 1rem 3rem; }
+    .grammar-note { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-left">
+    <div class="eyebrow">Speaking Practice · B1</div>
+    <h1>What was <em>happening</em>?</h1>
+    <p class="subtitle">Simple Past &amp; Past Continuous — telling stories from work</p>
+  </div>
+  <div class="step-tracker">
+    <div class="step-dot active" id="dot-0"></div>
+    <div class="step-dot" id="dot-1"></div>
+    <div class="step-dot" id="dot-2"></div>
+    <div class="step-dot" id="dot-3"></div>
+  </div>
+</div>
+
+<main>
+
+  <!-- SECTION 0: WARM-UP -->
+  <div class="section visible" id="section-0">
+    <div class="section-label">Warm-up — Setting the scene</div>
+    <h2>Look at this moment.</h2>
+    <p>Something is going wrong. What do you think was happening?</p>
+
+    <div class="scene-image">
+      <svg class="scene-svg" viewBox="0 0 800 280" xmlns="http://www.w3.org/2000/svg">
+        <!-- Background -->
+        <rect width="800" height="280" fill="#181c27"/>
+        <!-- Table -->
+        <rect x="80" y="160" width="640" height="10" rx="3" fill="#2a3050"/>
+        <!-- Laptop left -->
+        <rect x="100" y="110" width="130" height="85" rx="6" fill="#1f2435" stroke="#2a3050" stroke-width="1.5"/>
+        <rect x="110" y="118" width="110" height="68" rx="3" fill="#0f1117"/>
+        <!-- Screen content: red bar -->
+        <rect x="115" y="130" width="100" height="8" rx="2" fill="#ff5555" opacity="0.8"/>
+        <rect x="115" y="142" width="70" height="5" rx="2" fill="#2a3050"/>
+        <rect x="115" y="150" width="85" height="5" rx="2" fill="#2a3050"/>
+        <rect x="115" y="158" width="50" height="5" rx="2" fill="#ff8c69" opacity="0.6"/>
+        <!-- Laptop base -->
+        <rect x="95" y="195" width="140" height="6" rx="3" fill="#2a3050"/>
+
+        <!-- Calendar/board in center -->
+        <rect x="270" y="80" width="260" height="165" rx="6" fill="#1f2435" stroke="#2a3050" stroke-width="1.5"/>
+        <rect x="270" y="80" width="260" height="26" rx="6" fill="#2a3050"/>
+        <rect x="270" y="94" width="260" height="12" fill="#2a3050"/>
+        <text x="400" y="98" font-family="DM Mono, monospace" font-size="11" fill="#8890aa" text-anchor="middle">SPRINT BOARD</text>
+        <!-- Kanban columns -->
+        <text x="300" y="125" font-family="DM Mono, monospace" font-size="9" fill="#6c8eff" text-anchor="middle">TO DO</text>
+        <text x="400" y="125" font-family="DM Mono, monospace" font-size="9" fill="#ff8c69" text-anchor="middle">IN PROGRESS</text>
+        <text x="500" y="125" font-family="DM Mono, monospace" font-size="9" fill="#4ecb8d" text-anchor="middle">DONE</text>
+        <!-- Cards TO DO -->
+        <rect x="275" y="132" width="60" height="18" rx="3" fill="#2a3050"/>
+        <rect x="275" y="154" width="60" height="18" rx="3" fill="#2a3050"/>
+        <rect x="275" y="176" width="60" height="18" rx="3" fill="#2a3050"/>
+        <!-- Cards IN PROGRESS (many - chaos) -->
+        <rect x="363" y="132" width="60" height="18" rx="3" fill="#ff8c69" opacity="0.6"/>
+        <rect x="368" y="135" width="60" height="18" rx="3" fill="#ff8c69" opacity="0.5"/>
+        <rect x="373" y="138" width="60" height="18" rx="3" fill="#ff8c69" opacity="0.7"/>
+        <rect x="363" y="162" width="60" height="18" rx="3" fill="#ff8c69" opacity="0.4"/>
+        <rect x="368" y="165" width="60" height="18" rx="3" fill="#ff8c69" opacity="0.6"/>
+        <!-- Cards DONE (only one) -->
+        <rect x="465" y="132" width="60" height="18" rx="3" fill="#4ecb8d" opacity="0.4"/>
+
+        <!-- Laptop right -->
+        <rect x="580" y="110" width="130" height="85" rx="6" fill="#1f2435" stroke="#2a3050" stroke-width="1.5"/>
+        <rect x="590" y="118" width="110" height="68" rx="3" fill="#0f1117"/>
+        <!-- Screen: chat messages -->
+        <rect x="595" y="125" width="55" height="7" rx="3" fill="#2a3050"/>
+        <rect x="640" y="136" width="50" height="7" rx="3" fill="#6c8eff" opacity="0.6"/>
+        <rect x="595" y="147" width="65" height="7" rx="3" fill="#2a3050"/>
+        <rect x="640" y="158" width="45" height="7" rx="3" fill="#6c8eff" opacity="0.6"/>
+        <!-- Alert icon -->
+        <circle cx="688" cy="122" r="9" fill="#ff5555" opacity="0.85"/>
+        <text x="688" y="126" font-family="DM Sans, sans-serif" font-size="11" fill="white" text-anchor="middle" font-weight="700">!</text>
+        <rect x="575" y="195" width="140" height="6" rx="3" fill="#2a3050"/>
+
+        <!-- People silhouettes -->
+        <!-- Person left (leaning forward, stressed) -->
+        <circle cx="200" cy="88" r="14" fill="#2a3050"/>
+        <path d="M186 120 Q200 108 214 120 L218 160 H182 Z" fill="#2a3050"/>
+        <!-- Person right (on phone) -->
+        <circle cx="620" cy="85" r="14" fill="#2a3050"/>
+        <path d="M606 117 Q620 105 634 117 L638 160 H602 Z" fill="#2a3050"/>
+        <!-- Phone -->
+        <rect x="632" y="98" width="10" height="17" rx="2" fill="#3a4060" stroke="#6c8eff" stroke-width="1"/>
+
+        <!-- Question marks floating -->
+        <text x="250" y="75" font-family="DM Serif Display, serif" font-size="22" fill="#6c8eff" opacity="0.3">?</text>
+        <text x="545" y="72" font-family="DM Serif Display, serif" font-size="18" fill="#ff8c69" opacity="0.3">?</text>
+
+        <!-- Label at bottom -->
+        <text x="400" y="258" font-family="DM Mono, monospace" font-size="10" fill="#8890aa" text-anchor="middle" letter-spacing="0.1em">END OF SPRINT · THURSDAY 4PM</text>
+      </svg>
+    </div>
+
+    <div class="card accent-left">
+      <h3>Talk for 2 minutes</h3>
+      <p>Look at the scene. Use these questions to guide you — don't read them, just speak:</p>
+      <ul style="list-style:none; display:flex; flex-direction:column; gap:0.5rem; margin-top:0.5rem;">
+        <li style="color:var(--muted); font-size:0.95rem;">→ What were the people doing when this happened?</li>
+        <li style="color:var(--muted); font-size:0.95rem;">→ What do you think suddenly went wrong?</li>
+        <li style="color:var(--muted); font-size:0.95rem;">→ Has something like this ever happened to you?</li>
+      </ul>
+    </div>
+
+    <div class="nav">
+      <button class="btn" disabled>← Back</button>
+      <span class="step-info">1 / 4</span>
+      <button class="btn primary" onclick="goTo(1)">Next →</button>
+    </div>
+  </div>
+
+  <!-- SECTION 1: INPUT / MODEL -->
+  <div class="section" id="section-1">
+    <div class="section-label">Read aloud — The model</div>
+    <h2>A sprint that went sideways.</h2>
+    <p>Read this story out loud — focus on the <span class="highlight-past">orange</span> and <span class="highlight-cont">blue</span> words.</p>
+
+    <div class="card">
+      <div class="story-text">
+        <p>It <span class="highlight-past">was</span> a Thursday afternoon. The team <span class="highlight-cont">was working</span> on the last tasks of the sprint. Two developers <span class="highlight-cont">were testing</span> a new feature, and the project manager <span class="highlight-cont">was reviewing</span> the backlog.</p>
+        <p>Suddenly, the staging environment <span class="highlight-past">crashed</span>. The team <span class="highlight-past">stopped</span> everything. While the lead developer <span class="highlight-cont">was trying</span> to fix the issue, the client <span class="highlight-past">sent</span> a message asking for an update.</p>
+        <p>The PM <span class="highlight-past">took</span> a breath, <span class="highlight-past">opened</span> a call, and <span class="highlight-past">explained</span> the situation calmly. While she <span class="highlight-cont">was talking</span>, the developer <span class="highlight-past">found</span> the bug. The sprint <span class="highlight-past">didn't end</span> perfectly — but the team <span class="highlight-past">handled</span> it well.</p>
+      </div>
+    </div>
+
+    <div class="grammar-note">
+      <div class="note-box past">
+        <div class="label">Simple Past</div>
+        <p><strong>crashed / sent / found</strong><br>A completed action. One thing happened.</p>
+      </div>
+      <div class="note-box cont">
+        <div class="label">Past Continuous</div>
+        <p><strong>was working / were testing</strong><br>Something in progress — the background of the story.</p>
+      </div>
+    </div>
+
+    <hr class="divider">
+    <p class="muted">Read it again — this time a bit faster. Try to link the words smoothly.</p>
+
+    <div class="nav">
+      <button class="btn" onclick="goTo(0)">← Back</button>
+      <span class="step-info">2 / 4</span>
+      <button class="btn primary" onclick="goTo(2)">Next →</button>
+    </div>
+  </div>
+
+  <!-- SECTION 2: CONTROLLED SPEAKING -->
+  <div class="section" id="section-2">
+    <div class="section-label">Controlled speaking — Sentence starters</div>
+    <h2>Your turn to continue.</h2>
+    <p>Click a sentence starter, finish it out loud, then click again to see a suggestion.</p>
+
+    <ul class="starter-list" id="starterList">
+      <li onclick="revealStarter(this, 'the team was presenting the demo to the client.')">
+        <div class="starter-prompt">While the developers <span class="gap">were fixing the bug</span>, &nbsp;<span class="gap gap2" style="min-width:180px"></span></div>
+        <div class="starter-hint">tap to see</div>
+      </li>
+      <li onclick="revealStarter(this, 'the server crashed.')">
+        <div class="starter-prompt">When everything <span class="gap">seemed fine</span>, suddenly &nbsp;<span class="gap gap2" style="min-width:160px"></span></div>
+        <div class="starter-hint">tap to see</div>
+      </li>
+      <li onclick="revealStarter(this, 'the client called.')">
+        <div class="starter-prompt">The PM was writing an email when &nbsp;<span class="gap gap2" style="min-width:160px"></span></div>
+        <div class="starter-hint">tap to see</div>
+      </li>
+      <li onclick="revealStarter(this, 'we were still testing the feature.')">
+        <div class="starter-prompt">We didn't push the release because &nbsp;<span class="gap gap2" style="min-width:200px"></span></div>
+        <div class="starter-hint">tap to see</div>
+      </li>
+      <li onclick="revealStarter(this, 'found the problem while she was reviewing the logs.')">
+        <div class="starter-prompt">One of the developers &nbsp;<span class="gap gap2" style="min-width:220px"></span></div>
+        <div class="starter-hint">tap to see</div>
+      </li>
+    </ul>
+
+    <div class="nav">
+      <button class="btn" onclick="goTo(1)">← Back</button>
+      <span class="step-info">3 / 4</span>
+      <button class="btn primary" onclick="goTo(3)">Next →</button>
+    </div>
+  </div>
+
+  <!-- SECTION 3: FREE SPEAKING -->
+  <div class="section" id="section-3">
+    <div class="section-label">Free speaking — Your story</div>
+    <h2>Tell me what happened.</h2>
+    <p>Think of a real situation at work — a moment that went wrong, a delivery that was delayed, a meeting that changed everything. Tell the story for 2–3 minutes.</p>
+
+    <div class="prompt-card active" id="prompt-main">
+      <div class="prompt-number">Your prompt</div>
+      <div class="prompt-text">Think of a time when something unexpected happened during a project or delivery. What was the team doing? What suddenly changed? How did you handle it?</div>
+      <div class="prompt-cue">Use at least 3 connectors from the list below.</div>
+    </div>
+
+    <div class="card green-left" style="margin-top:1.4rem;">
+      <h3>Connectors — click to track your use</h3>
+      <div class="connector-strip" id="connectorStrip">
+        <span class="connector-tag" onclick="toggleConnector(this)">while</span>
+        <span class="connector-tag" onclick="toggleConnector(this)">when</span>
+        <span class="connector-tag" onclick="toggleConnector(this)">suddenly</span>
+        <span class="connector-tag" onclick="toggleConnector(this)">at that moment</span>
+        <span class="connector-tag" onclick="toggleConnector(this)">after that</span>
+        <span class="connector-tag" onclick="toggleConnector(this)">in the end</span>
+        <span class="connector-tag" onclick="toggleConnector(this)">as a result</span>
+        <span class="connector-tag" onclick="toggleConnector(this)">all of a sudden</span>
+        <span class="connector-tag" onclick="toggleConnector(this)">even though</span>
+        <span class="connector-tag" onclick="toggleConnector(this)">so</span>
+      </div>
+      <p class="muted" style="margin-top:0.3rem;">Click a connector when you use it in your story.</p>
+    </div>
+
+    <div class="card" style="margin-top:1.2rem;">
+      <h3>Self-check while you speak</h3>
+      <ul class="checklist" id="checklist">
+        <li onclick="toggleCheck(this)"><div class="check-box">✓</div> I used simple past for completed actions.</li>
+        <li onclick="toggleCheck(this)"><div class="check-box">✓</div> I used past continuous for background actions.</li>
+        <li onclick="toggleCheck(this)"><div class="check-box">✓</div> I used <em>when</em> or <em>while</em> to connect the two tenses.</li>
+        <li onclick="toggleCheck(this)"><div class="check-box">✓</div> I spoke in phrases, not word by word.</li>
+        <li onclick="toggleCheck(this)"><div class="check-box">✓</div> I kept going even when I made a mistake.</li>
+      </ul>
+    </div>
+
+    <div class="nav">
+      <button class="btn" onclick="goTo(2)">← Back</button>
+      <span class="step-info">4 / 4</span>
+      <button class="btn primary" onclick="restart()">Start over ↺</button>
+    </div>
+  </div>
+
+</main>
+
+<script>
+  let current = 0;
+  const total = 4;
+
+  function goTo(n) {
+    document.getElementById('section-' + current).classList.remove('visible');
+    document.getElementById('dot-' + current).classList.remove('active');
+    document.getElementById('dot-' + current).classList.add('done');
+    current = n;
+    document.getElementById('section-' + current).classList.add('visible');
+    document.getElementById('dot-' + current).classList.remove('done');
+    document.getElementById('dot-' + current).classList.add('active');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function revealStarter(el, suggestion) {
+    if (el.classList.contains('revealed')) return;
+    el.classList.add('revealed');
+    const gaps = el.querySelectorAll('.gap2');
+    gaps.forEach(g => {
+      g.textContent = suggestion;
+      g.style.background = 'transparent';
+      g.style.color = 'var(--green)';
+      g.style.fontStyle = 'italic';
+      g.style.fontWeight = '400';
+    });
+    el.querySelector('.starter-hint').textContent = '✓';
+  }
+
+  function toggleConnector(el) {
+    el.classList.toggle('used');
+  }
+
+  function toggleCheck(el) {
+    el.classList.toggle('checked');
+  }
+
+  function restart() {
+    // reset all
+    for (let i = 0; i < total; i++) {
+      document.getElementById('section-' + i).classList.remove('visible');
+      document.getElementById('dot-' + i).classList.remove('active', 'done');
+    }
+    // reset starters
+    document.querySelectorAll('#starterList li').forEach(li => {
+      li.classList.remove('revealed');
+      li.querySelectorAll('.gap2').forEach(g => {
+        g.textContent = '';
+        g.style.background = '';
+        g.style.color = '';
+        g.style.fontStyle = '';
+        g.style.fontWeight = '';
+      });
+      li.querySelector('.starter-hint').textContent = 'tap to see';
+    });
+    // reset connectors
+    document.querySelectorAll('.connector-tag').forEach(t => t.classList.remove('used'));
+    // reset checklist
+    document.querySelectorAll('.checklist li').forEach(li => li.classList.remove('checked'));
+    current = 0;
+    document.getElementById('section-0').classList.add('visible');
+    document.getElementById('dot-0').classList.add('active');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+</script>
+</body>
+</html>
